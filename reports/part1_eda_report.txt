@@ -1,0 +1,185 @@
+
+==========================================================================================
+0. FILE PATH VERIFICATION
+==========================================================================================
+[tabular] path=C:\Users\Home 2\Desktop\Hackhton\data\tabular\Predictive Maintenance Dataset.csv
+          exists=True  size=509.8 KB
+[time_series] path=C:\Users\Home 2\Desktop\Hackhton\data\time series\smart_manufacturing_data.csv
+          exists=True  size=7,097.2 KB
+[text] path=C:\Users\Home 2\Desktop\Hackhton\data\text\synthetic_maintenance_notes.csv
+          exists=True  size=493.7 KB
+
+==========================================================================================
+1. SHAPE, COLUMNS, DATA TYPES
+==========================================================================================
+
+--- TABULAR - Predictive Maintenance Dataset.csv ---
+Shape: 10,000 rows x 14 columns
+Columns and dtypes:
+   UDI                            int64
+   Product ID                     str
+   Type                           str
+   Air temperature [K]            float64
+   Process temperature [K]        float64
+   Rotational speed [rpm]         int64
+   Torque [Nm]                    float64
+   Tool wear [min]                int64
+   Machine failure                int64
+   TWF                            int64
+   HDF                            int64
+   PWF                            int64
+   OSF                            int64
+   RNF                            int64
+
+--- TIME SERIES - smart_manufacturing_data.csv ---
+Shape: 100,000 rows x 13 columns
+Columns and dtypes:
+   timestamp                      datetime64[us]
+   machine_id                     int64
+   temperature                    float64
+   vibration                      float64
+   humidity                       float64
+   pressure                       float64
+   energy_consumption             float64
+   machine_status                 int64
+   anomaly_flag                   int64
+   predicted_remaining_life       int64
+   failure_type                   str
+   downtime_risk                  float64
+   maintenance_required           int64
+
+--- TEXT - synthetic_maintenance_notes.csv ---
+Shape: 3,000 rows x 5 columns
+Columns and dtypes:
+   Note_ID                        str
+   Machine_ID                     str
+   Text                           str
+   Urgency_Label                  str
+   Date                           str
+
+==========================================================================================
+2. MISSING VALUES
+==========================================================================================
+
+--- TABULAR - Predictive Maintenance Dataset.csv ---
+No missing values in any column.
+
+--- TIME SERIES - smart_manufacturing_data.csv ---
+No missing values in any column.
+
+--- TEXT - synthetic_maintenance_notes.csv ---
+No missing values in any column.
+
+==========================================================================================
+3. DUPLICATE ROWS
+==========================================================================================
+TABULAR - Predictive Maintenance Dataset.csv: 0 fully duplicated rows
+TIME SERIES - smart_manufacturing_data.csv: 0 fully duplicated rows
+TEXT - synthetic_maintenance_notes.csv: 0 fully duplicated rows
+
+Key-based duplicate checks:
+  Tabular - duplicate UDI values: 0
+  Tabular - duplicate Product ID values: 0
+  Time series - duplicate (timestamp, machine_id) pairs: 0
+  Text - duplicate Note_ID values: 0
+  Text - duplicate note text (exact match): 0
+
+==========================================================================================
+4. UNIQUE CATEGORICAL VALUES
+==========================================================================================
+
+--- Tabular: Predictive Maintenance Dataset.csv ---
+Type: {'L': 6000, 'M': 2997, 'H': 1003}
+Machine failure (binary flag) value counts: {0: 9661, 1: 339}
+TWF (binary flag) value counts: {0: 9954, 1: 46}
+HDF (binary flag) value counts: {0: 9885, 1: 115}
+PWF (binary flag) value counts: {0: 9905, 1: 95}
+OSF (binary flag) value counts: {0: 9902, 1: 98}
+RNF (binary flag) value counts: {0: 9981, 1: 19}
+
+--- Time Series: smart_manufacturing_data.csv ---
+machine_status: {1: 80091, 2: 10057, 0: 9852}
+anomaly_flag: {0: 91084, 1: 8916}
+failure_type: {'Normal': 91899, 'Vibration Issue': 3129, 'Overheating': 1989, 'Pressure Drop': 1969, 'Electrical Fault': 1014}
+maintenance_required: {0: 80303, 1: 19697}
+machine_id: 50 unique machines (range 1-50)
+
+--- Text: synthetic_maintenance_notes.csv ---
+Urgency_Label: {'Low': 1462, 'Medium': 1073, 'High': 465}
+Machine_ID: 496 unique machines
+
+==========================================================================================
+5. DESCRIPTIVE STATISTICS (numeric columns)
+==========================================================================================
+
+--- TABULAR - Predictive Maintenance Dataset.csv ---
+                           count        mean          std     min      25%     50%      75%      max
+UDI                      10000.0  5000.50000  2886.895680     1.0  2500.75  5000.5  7500.25  10000.0
+Air temperature [K]      10000.0   300.00493     2.000259   295.3   298.30   300.1   301.50    304.5
+Process temperature [K]  10000.0   310.00556     1.483734   305.7   308.80   310.1   311.10    313.8
+Rotational speed [rpm]   10000.0  1538.77610   179.284096  1168.0  1423.00  1503.0  1612.00   2886.0
+Torque [Nm]              10000.0    39.98691     9.968934     3.8    33.20    40.1    46.80     76.6
+Tool wear [min]          10000.0   107.95100    63.654147     0.0    53.00   108.0   162.00    253.0
+Machine failure          10000.0     0.03390     0.180981     0.0     0.00     0.0     0.00      1.0
+TWF                      10000.0     0.00460     0.067671     0.0     0.00     0.0     0.00      1.0
+HDF                      10000.0     0.01150     0.106625     0.0     0.00     0.0     0.00      1.0
+PWF                      10000.0     0.00950     0.097009     0.0     0.00     0.0     0.00      1.0
+OSF                      10000.0     0.00980     0.098514     0.0     0.00     0.0     0.00      1.0
+RNF                      10000.0     0.00190     0.043550     0.0     0.00     0.0     0.00      1.0
+
+--- TIME SERIES - smart_manufacturing_data.csv ---
+                             count        mean         std    min      25%     50%     75%     max
+machine_id                100000.0   25.499330   14.389439   1.00  13.0000   25.00   38.00   50.00
+temperature               100000.0   75.015625   10.031884  35.55  68.2675   75.06   81.75  121.94
+vibration                 100000.0   50.012270   14.985444 -17.09  39.9700   49.96   60.10  113.80
+humidity                  100000.0   54.995401   14.437960  30.00  42.5200   54.98   67.50   80.00
+pressure                  100000.0    3.000405    1.152399   1.00   2.0000    3.01    4.00    5.00
+energy_consumption        100000.0    2.747064    1.297865   0.50   1.6300    2.74    3.87    5.00
+machine_status            100000.0    1.002050    0.446193   0.00   1.0000    1.00    1.00    2.00
+anomaly_flag              100000.0    0.089160    0.284976   0.00   0.0000    0.00    0.00    1.00
+predicted_remaining_life  100000.0  234.269160  150.063062   1.00  97.0000  230.00  365.00  499.00
+downtime_risk             100000.0    0.089155    0.284961   0.00   0.0000    0.00    0.00    1.00
+maintenance_required      100000.0    0.196970    0.397711   0.00   0.0000    0.00    0.00    1.00
+
+--- TEXT - synthetic_maintenance_notes.csv ---
+No numeric columns.
+
+==========================================================================================
+5b. TEXT LENGTH STATISTICS (text dataset)
+==========================================================================================
+         _char_len  _word_count
+count  3000.000000  3000.000000
+mean    126.516333    18.070667
+std       9.052866     1.368319
+min     103.000000    15.000000
+25%     120.000000    17.000000
+50%     126.000000    18.000000
+75%     133.000000    19.000000
+max     154.000000    21.000000
+
+==========================================================================================
+6. TIME SERIES DATE RANGE
+==========================================================================================
+smart_manufacturing_data.csv timestamp range: 2025-01-01 00:00:00 to 2025-03-11 10:39:00
+Most common timestamp interval: 0 days 00:01:00
+synthetic_maintenance_notes.csv date range: 2024-01-01 01:00:00 to 2025-05-15 23:00:00
+Unparseable dates: 0
+
+==========================================================================================
+7. VISUALIZATIONS GENERATED
+==========================================================================================
+Saved: 01_tabular_correlation_heatmap.png
+Saved: 02_tabular_feature_distributions.png
+Saved: 03_tabular_target_and_type_balance.png
+Saved: 04_tabular_boxplots_standardized.png
+Saved: 05_timeseries_hourly_trends.png
+Saved: 06_timeseries_status_flags.png
+Saved: 07_timeseries_correlation_heatmap.png
+Saved: 08_text_urgency_and_length.png
+Saved: 09_text_notes_over_time.png
+
+==========================================================================================
+PART 1 COMPLETE - report and plots saved
+==========================================================================================
+Report saved to: C:\Users\Home 2\Desktop\Hackhton\reports\part1_eda_report.txt
+Plots saved to: C:\Users\Home 2\Desktop\Hackhton\reports\plots

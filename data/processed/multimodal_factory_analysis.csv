@@ -1,0 +1,3 @@
+component,task,status,confidence
+Computer Vision,Casting defect classification,Defective,0.5996
+NLP,Maintenance urgency analysis,Low,

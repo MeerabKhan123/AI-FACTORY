@@ -1,0 +1,38 @@
+{
+  "part": "Part A \u2014 Computer Vision + NLP",
+  "local_only": true,
+  "computer_vision": {
+    "task": "Casting Defect Classification",
+    "classes": {
+      "0": "OK",
+      "1": "Defective"
+    },
+    "train_samples": 6633,
+    "test_samples": 715,
+    "precision": 0.9604,
+    "recall": 0.9095,
+    "f1": 0.9342
+  },
+  "nlp": {
+    "status": "completed",
+    "task": "Maintenance Text Urgency Classification",
+    "samples": 3000,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "workflow": {
+    "vision_component": true,
+    "nlp_component": true,
+    "connected_to_factory_workflow": true,
+    "no_fake_machine_mapping": true
+  },
+  "output_files": [
+    "data/processed/cv_predictions.csv",
+    "data/processed/nlp_predictions.csv",
+    "data/processed/multimodal_factory_analysis.csv",
+    "data/processed/partA_summary.json",
+    "plots/cv_confusion_matrix.png",
+    "models/cv_defect_model.pkl"
+  ]
+}

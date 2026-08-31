@@ -1,0 +1,77 @@
+{
+  "tabular_notes_overlap_ids": 27,
+  "tab_notes_left_join_rows": 10142,
+  "tab_notes_inner_join_rows": 169,
+  "ai4i_features_rows_cols": [
+    10000,
+    18
+  ],
+  "ts_features_rows_cols": [
+    100000,
+    58
+  ],
+  "notes_features_rows_cols": [
+    3000,
+    11
+  ],
+  "new_tabular_features": [
+    "power_estimate_W",
+    "temp_diff_K",
+    "tool_wear_band",
+    "torque_per_rpm"
+  ],
+  "new_timeseries_features": [
+    "temperature_lag1",
+    "temperature_lag3",
+    "temperature_roll_mean_5",
+    "temperature_roll_std_5",
+    "temperature_roll_min_5",
+    "temperature_roll_max_5",
+    "temperature_diff_1",
+    "vibration_lag1",
+    "vibration_lag3",
+    "vibration_roll_mean_5",
+    "vibration_roll_std_5",
+    "vibration_roll_min_5",
+    "vibration_roll_max_5",
+    "vibration_diff_1",
+    "humidity_lag1",
+    "humidity_lag3",
+    "humidity_roll_mean_5",
+    "humidity_roll_std_5",
+    "humidity_roll_min_5",
+    "humidity_roll_max_5",
+    "humidity_diff_1",
+    "pressure_lag1",
+    "pressure_lag3",
+    "pressure_roll_mean_5",
+    "pressure_roll_std_5",
+    "pressure_roll_min_5",
+    "pressure_roll_max_5",
+    "pressure_diff_1",
+    "energy_consumption_lag1",
+    "energy_consumption_lag3",
+    "energy_consumption_roll_mean_5",
+    "energy_consumption_roll_std_5",
+    "energy_consumption_roll_min_5",
+    "energy_consumption_roll_max_5",
+    "energy_consumption_diff_1",
+    "hour",
+    "dayofweek",
+    "hour_sin",
+    "hour_cos",
+    "temperature_machine_avg",
+    "vibration_machine_avg",
+    "humidity_machine_avg",
+    "pressure_machine_avg",
+    "energy_consumption_machine_avg"
+  ],
+  "new_notes_features": [
+    "text_length_chars",
+    "text_word_count",
+    "note_count",
+    "avg_text_length",
+    "last_note_date",
+    "high_urgency_note_count"
+  ]
+}

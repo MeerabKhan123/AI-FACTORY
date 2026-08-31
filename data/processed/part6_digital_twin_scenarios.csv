@@ -1,0 +1,4 @@
+scenario,failure_probability,risk_reduction,downtime_hours,estimated_production_loss_units,estimated_operational_cost
+Continue Operation,0.9805,0.0,0,0,100
+Preventive Maintenance,0.9628,0.0177,2,2,180
+Reduced Machine Load,0.8079,0.1726,1,1,130

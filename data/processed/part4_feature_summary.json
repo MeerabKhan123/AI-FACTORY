@@ -1,0 +1,69 @@
+{
+  "tabular_shape": [
+    10000,
+    14
+  ],
+  "tabular_engineered_shape": [
+    10000,
+    18
+  ],
+  "timeseries_shape": [
+    100000,
+    14
+  ],
+  "timeseries_engineered_shape": [
+    100000,
+    60
+  ],
+  "tabular_new_features": [
+    "power_estimate_W",
+    "temp_diff_K",
+    "tool_wear_band",
+    "torque_per_rpm"
+  ],
+  "timeseries_new_features": [
+    "lag1",
+    "lag3",
+    "rolling_mean_5",
+    "rolling_std_5",
+    "rolling_min_5",
+    "rolling_max_5",
+    "diff_1",
+    "hour",
+    "dayofweek",
+    "hour_sin",
+    "hour_cos",
+    "machine_average_features",
+    "temperature_vibration_ratio",
+    "energy_pressure_ratio"
+  ],
+  "integration_operations": [
+    "merge: machine-level baseline back to time-series data",
+    "concat: engineered sample demonstration"
+  ],
+  "leakage_columns_excluded_from_engineering": [
+    "Machine failure",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF",
+    "anomaly_flag",
+    "downtime_risk",
+    "maintenance_required",
+    "predicted_remaining_life",
+    "failure_type"
+  ],
+  "assumptions": [
+    "Time-series records are grouped by machine_id.",
+    "Rows are sorted chronologically before lag and rolling features.",
+    "Rolling features use only previous observations.",
+    "No artificial key was created between tabular and time-series datasets.",
+    "Raw datasets remain unchanged."
+  ],
+  "limitations": [
+    "The tabular and time-series datasets do not have a documented common machine key.",
+    "Therefore, they are not forcefully merged.",
+    "The text folder contains a duplicate manufacturing CSV rather than maintenance notes."
+  ]
+}

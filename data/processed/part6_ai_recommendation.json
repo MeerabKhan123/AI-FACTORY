@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-08-31T16:11:50.427506",
+  "machine_index": 4417,
+  "prediction": 1,
+  "risk_level": "HIGH",
+  "failure_probability": 0.9805,
+  "confidence": 0.9805,
+  "maintenance_urgency": "HIGH",
+  "explanation": "The predictive-maintenance model identified 'num__Torque [Nm]' as the most influential feature in the available model explanation.",
+  "ai_recommendation": "Preventive maintenance is recommended before continuing normal production.",
+  "best_digital_twin_scenario": "Reduced Machine Load",
+  "best_digital_twin_probability": 0.8079,
+  "xai_method": "Feature Importance"
+}

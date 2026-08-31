@@ -1,0 +1,37 @@
+{
+  "stage": "PART 6",
+  "model_path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\models\\best_predictive_maintenance_model.pkl",
+  "model_type": "Pipeline",
+  "real_model_used": true,
+  "metrics": {
+    "accuracy": 0.9911,
+    "precision": 0.8492,
+    "recall": 0.8968,
+    "f1": 0.8723,
+    "roc_auc": 0.9937
+  },
+  "selected_machine": 4417,
+  "failure_probability": 0.9805,
+  "prediction_confidence": 0.9805,
+  "risk_level": "HIGH",
+  "maintenance_urgency": "HIGH",
+  "xai": {
+    "feature_importance": true,
+    "shap": false
+  },
+  "digital_twin": {
+    "number_of_scenarios": 3,
+    "file": "data/processed/part6_digital_twin_scenarios.csv"
+  },
+  "human_in_the_loop": {
+    "decision": "APPROVE",
+    "feedback_file": "data/processed/human_feedback.csv"
+  },
+  "mlflow": {
+    "status": "not_available",
+    "experiments": 3
+  },
+  "recommendation": "Preventive maintenance is recommended before continuing normal production.",
+  "best_digital_twin_scenario": "Reduced Machine Load",
+  "timestamp": "2026-08-31T16:11:50.491195"
+}

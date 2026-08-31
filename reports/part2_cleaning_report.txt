@@ -1,0 +1,88 @@
+
+==========================================================================================
+LOADING RAW DATASETS (read-only)
+==========================================================================================
+[tabular] loaded from C:\Users\Home 2\Desktop\Hackhton\data\tabular\Predictive Maintenance Dataset.csv -> shape (10000, 14)
+[time_series] loaded from C:\Users\Home 2\Desktop\Hackhton\data\time series\smart_manufacturing_data.csv -> shape (100000, 13)
+[text] loaded from C:\Users\Home 2\Desktop\Hackhton\data\text\synthetic_maintenance_notes.csv -> shape (3000, 5)
+
+==========================================================================================
+1. TABULAR DATASET CLEANING
+==========================================================================================
+Missing values: none found (matches PART 1 finding). No imputation needed.
+Full-row duplicates: 0 found -> 0 remaining after drop_duplicates()
+Data types corrected: Type -> category, Product ID -> string, binary failure flags -> int, sensor readings -> numeric (int/float).
+
+Invalid-value checks (physical plausibility, not statistical outliers):
+  'Air temperature [K]': no impossible (<=0 K) values found.
+  'Process temperature [K]': no impossible (<=0 K) values found.
+  'Rotational speed [rpm]': no negative values found.
+  'Torque [Nm]': no negative values found.
+  'Tool wear [min]': no negative values found.
+  'Machine failure': confirmed strictly binary (0/1).
+  'TWF': confirmed strictly binary (0/1).
+  'HDF': confirmed strictly binary (0/1).
+  'PWF': confirmed strictly binary (0/1).
+  'OSF': confirmed strictly binary (0/1).
+  'RNF': confirmed strictly binary (0/1).
+
+Total invalid-value cells corrected in tabular dataset: 0
+Consistency check: Machine failure=1 but no specific failure-mode flag set -> 9 rows
+Consistency check: Machine failure=0 but a failure-mode flag is set -> 18 rows
+
+Type categories after standardization: ['H', 'L', 'M']
+
+==========================================================================================
+2. TIME SERIES DATASET CLEANING
+==========================================================================================
+Timestamp parse failures: 0
+Missing values: none found (matches PART 1 finding).
+Full-row duplicates removed: 0
+(timestamp, machine_id) key duplicates removed: 0
+Sorted by machine_id, then timestamp (ascending).
+
+Checking for irregular/missing timestamp gaps per machine (expected interval: 1 minute):
+  50 machines have irregular timestamp gaps (top 5 shown):
+    machine_id=23: 2052 gaps, largest gap = 0 days 06:47:00
+    machine_id=36: 2046 gaps, largest gap = 0 days 05:22:00
+    machine_id=45: 2042 gaps, largest gap = 0 days 05:12:00
+    machine_id=17: 2036 gaps, largest gap = 0 days 08:34:00
+    machine_id=30: 2026 gaps, largest gap = 0 days 05:25:00
+Data types corrected: timestamp -> datetime64, machine_id -> int, failure_type/machine_status -> category, flags -> int, sensor readings -> float.
+
+Invalid-value checks (physical plausibility, not statistical outliers):
+  'humidity': all values within [0,100]%.
+  'pressure': no negative values found.
+  'energy_consumption': no negative values found.
+  'vibration': negative values retained -- this is a signed sensor reading (oscillation direction), not an impossible value.
+
+Total invalid-value cells corrected in time series dataset: 0
+
+==========================================================================================
+3. TEXT DATASET CLEANING
+==========================================================================================
+Empty/missing note texts found: 0
+No missing values in Note_ID / Machine_ID / Urgency_Label / Date.
+Collapsed extra whitespace in 0 note(s).
+Full-row duplicates removed: 0
+Exact-duplicate note text (kept, only flagged): 0
+Urgency_Label before standardization: ['High', 'Low', 'Medium']
+Urgency_Label after standardization: ['High', 'Low', 'Medium']
+Date parse failures: 0
+
+==========================================================================================
+SAVING CLEANED DATASETS
+==========================================================================================
+[tabular] saved -> C:\Users\Home 2\Desktop\Hackhton\data\processed\predictive_maintenance_cleaned.csv
+[time_series] saved -> C:\Users\Home 2\Desktop\Hackhton\data\processed\smart_manufacturing_cleaned.csv
+[text] saved -> C:\Users\Home 2\Desktop\Hackhton\data\processed\synthetic_maintenance_notes_cleaned.csv
+
+Verified: raw files in data/ were only read, never modified.
+
+==========================================================================================
+BEFORE / AFTER SUMMARY
+==========================================================================================
+    dataset  rows_before  rows_after  cols_before  cols_after  missing_before  missing_after  duplicates_before  duplicates_after  invalid_values_corrected
+    tabular        10000       10000           14          14               0              0                  0                 0                         0
+time_series       100000      100000           13          13               0              0                  0                 0                         0
+       text         3000        3000            5           5               0              0                  0                 0                         0

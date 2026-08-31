@@ -1,0 +1,177 @@
+[
+  {
+    "chunk_id": "final_results_0",
+    "source": "final_results.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\final_results.md",
+    "chunk_index": 0,
+    "text": "# Factory AI — Final Results ## 1. Problem The system predicts potential machine failure using industrial sensor and operational data. ## 2. Data Dataset: AI4I 2020 Predictive Maintenance Dataset Rows: 10000 The target variable is `Machine failure`. ## 3. Data Engineering Duplicate records were removed. Categorical variables were one-hot encoded. Numeric variables were standardized. Failure-mode columns TWF, HDF, PWF, OSF and RNF were excluded to prevent target leakage. ## 4. Train / Validation / Test Training rows: 7000 Validation rows: 1500 Test rows: 1500 The test set was kept separate for final evaluation. ## 5. Machine Learning Random Forest was used as the baseline model. Several improved Random Forest configurations were evaluated. The selected model was: **RF_Improved_3** ## 6. Threshold Tuning The classification threshold was evaluated using the validation set. Selected threshol"
+  },
+  {
+    "chunk_id": "final_results_1",
+    "source": "final_results.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\final_results.md",
+    "chunk_index": 1,
+    "text": "he selected model was: **RF_Improved_3** ## 6. Threshold Tuning The classification threshold was evaluated using the validation set. Selected threshold: **0.4** The threshold was selected using validation F1-score. ## 7. Final Performance | Metric | Score | |---|---:| | Precision | 0.5938 | | Recall | 0.7451 | | F1 Score | 0.6609 | | ROC-AUC | 0.9776 | ## 8. Explainability Feature importance was calculated from the final Random Forest model. The top influential features are stored in: `data/processed/feature_importance.csv` ## 9. Error Analysis The confusion matrix identifies false positives and false negatives. False negatives are particularly important because they represent machine failures that were not detected. ## 10. Leakage Prevention The failure-mode columns were excluded from the model. Preprocessing was performed through a pipeline so that scaling and encoding are fitted using"
+  },
+  {
+    "chunk_id": "final_results_2",
+    "source": "final_results.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\final_results.md",
+    "chunk_index": 2,
+    "text": "on The failure-mode columns were excluded from the model. Preprocessing was performed through a pipeline so that scaling and encoding are fitted using training data. The validation set was used for threshold/model selection. The test set was reserved for final evaluation. ## 11. Limitations The public benchmark dataset may not represent every real manufacturing environment. The failure class is highly imbalanced. The system is decision support and should not replace human maintenance expertise. ## 12. Conclusion The final predictive-maintenance model provides machine failure probability, classification and explainability evidence that can be integrated into the broader Factory AI decision-support workflow."
+  },
+  {
+    "chunk_id": "part5_rag_agents_0",
+    "source": "part5_rag_agents.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\part5_rag_agents.md",
+    "chunk_index": 0,
+    "text": "# Part 5 — RAG + Multi-Agent Factory Intelligence ## Agents ### 1. Vision Agent Analyses casting images and provides defect classification and confidence. ### 2. Predictive Maintenance Agent Uses the trained predictive-maintenance model to estimate machine failure probability and classify machine risk. ### 3. Knowledge Agent Retrieves relevant evidence from the local maintenance/SOP/safety knowledge base. ## RAG The system uses local Markdown documents and TF-IDF similarity retrieval. Retrieved results include the document, section and relevance score. ## Decision Layer The structured outputs of the three agents plus maintenance-text urgency are combined into a final factory recommendation. ## Human-in-the-Loop The AI system does not make an autonomous operational decision. A qualified human supervisor must approve the final action. ## Limitations The current local RAG implementation use"
+  },
+  {
+    "chunk_id": "part5_rag_agents_1",
+    "source": "part5_rag_agents.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\part5_rag_agents.md",
+    "chunk_index": 1,
+    "text": "n autonomous operational decision. A qualified human supervisor must approve the final action. ## Limitations The current local RAG implementation uses TF-IDF retrieval. A production system could use a dedicated embedding model and vector database. If no trained CNN inference output is available, the Vision Agent reports that the model output is unavailable rather than inventing a prediction."
+  },
+  {
+    "chunk_id": "partA_results_0",
+    "source": "partA_results.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\partA_results.md",
+    "chunk_index": 0,
+    "text": "# PART A — Computer Vision + NLP ## Computer Vision Task: Casting defect classification. Classes: - 0 = OK - 1 = Defective Train samples: 6633 Test samples: 715 Precision: 0.9604 Recall: 0.9095 F1: 0.9342 ## NLP Task: Maintenance text urgency analysis. Method: {'status': 'completed', 'task': 'Maintenance Text Urgency Classification', 'samples': 3000, 'precision': 1.0, 'recall': 1.0, 'f1': 1.0} ## Integration Computer Vision and NLP are connected at the factory workflow level. No artificial machine/image mapping was created. ## Data Privacy All processing uses local project files. No dataset is uploaded or sent to a cloud service. ## Limitations The CV baseline uses a lightweight pixel-based classifier. The NLP component depends on the available maintenance text labels; if labels are unavailable, transparent rule-based urgency analysis is used."
+  },
+  {
+    "chunk_id": "stage1_documentation_0",
+    "source": "stage1_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_documentation.md",
+    "chunk_index": 0,
+    "text": "# Stage I — Data Engineering & EDA ## 1. Project / Data Overview This project focuses on manufacturing predictive maintenance. Multiple local datasets are used for machine condition analysis, maintenance prediction, time-series monitoring and maintenance notes. All data processing was performed locally. Raw datasets were not uploaded to or sent to any cloud service or external API. --- ## 2. Data Sources ### AI4I Predictive Maintenance Dataset Used for tabular machine-failure prediction. ### Smart Manufacturing Time-Series Dataset Used for machine monitoring, sensor trends and time-series feature engineering. ### Synthetic Maintenance Notes Dataset Used for maintenance-note/text analysis and text-based feature engineering. --- ## 3. Dataset Information ### AI4I Predictive Maintenance - Rows: 10000 - Columns: 14 - Missing values: 0 - Duplicate rows: 0 ### Smart Manufacturing Time Series -"
+  },
+  {
+    "chunk_id": "stage1_documentation_1",
+    "source": "stage1_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_documentation.md",
+    "chunk_index": 1,
+    "text": " Information ### AI4I Predictive Maintenance - Rows: 10000 - Columns: 14 - Missing values: 0 - Duplicate rows: 0 ### Smart Manufacturing Time Series - Rows: 100000 - Columns: 13 - Missing values: 0 - Duplicate rows: 0 ### Synthetic Maintenance Notes - Rows: 100000 - Columns: 13 - Missing values: 0 - Duplicate rows: 0 --- ## 4. Data Cleaning The datasets were inspected for: - Missing values - Duplicate records - Incorrect data types - Invalid values - Inconsistent records Raw datasets were kept unchanged. Cleaning and engineered outputs were saved separately inside `data/processed/`. --- ## 5. Exploratory Data Analysis EDA included: - Dataset shape and descriptive statistics - Class distribution - Numerical feature distributions - Correlation analysis - Boxplots - Time-series sensor trends - Text/urgency distribution The generated EDA visualizations are stored in the `plots/` directory. -"
+  },
+  {
+    "chunk_id": "stage1_documentation_2",
+    "source": "stage1_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_documentation.md",
+    "chunk_index": 2,
+    "text": "n analysis - Boxplots - Time-series sensor trends - Text/urgency distribution The generated EDA visualizations are stored in the `plots/` directory. --- ## 6. Outlier Detection and Handling The Interquartile Range (IQR) method was used to identify potential outliers in numerical sensor and machine measurements. Extreme values were not automatically deleted because unusual sensor values may represent genuine machine operating conditions. Only clearly invalid values should be corrected or removed, while legitimate extreme observations are retained. --- ## 7. Data Integration Pandas merge, join and concat operations were used where valid relationships existed. The AI4I Product ID and maintenance-note Machine_ID were checked for exact matching IDs before integration. The time-series `machine_id` uses a separate integer ID space and was not artificially merged with unrelated datasets. Per-mac"
+  },
+  {
+    "chunk_id": "stage1_documentation_3",
+    "source": "stage1_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_documentation.md",
+    "chunk_index": 3,
+    "text": "IDs before integration. The time-series `machine_id` uses a separate integer ID space and was not artificially merged with unrelated datasets. Per-machine aggregation and merge operations were also used within the time-series and maintenance-note datasets. --- ## 8. Feature Engineering ### Tabular Features Created features include: - `power_estimate_W` - `temp_diff_K` - `tool_wear_band` - `torque_per_rpm` ### Text Features Created features include: - `text_length_chars` - `text_word_count` - `note_count` - `avg_text_length` - `last_note_date` - `high_urgency_note_count` ### Time-Series Features Created features include: - Lag-1 features - Lag-3 features - Rolling mean - Rolling standard deviation - Rolling minimum - Rolling maximum - Difference/rate-of-change features - Hour - Day of week - Cyclical hour encoding - Machine-level sensor averages Rolling features were calculated using past"
+  },
+  {
+    "chunk_id": "stage1_documentation_4",
+    "source": "stage1_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_documentation.md",
+    "chunk_index": 4,
+    "text": "ence/rate-of-change features - Hour - Day of week - Cyclical hour encoding - Machine-level sensor averages Rolling features were calculated using past observations to avoid look-ahead leakage. --- ## 9. Leakage Prevention The target and target-derived failure-mode columns were not used as predictors during feature engineering. For the AI4I dataset, the following failure-mode columns were excluded: - TWF - HDF - PWF - OSF - RNF Time-series features were created using past observations only. Preprocessing must be fitted only on training data before being applied to validation and test data. --- ## 10. Train / Validation / Test Strategy ### Tabular Data The dataset was divided into: - 70% Training - 15% Validation - 15% Testing Stratification was used because machine failures are imbalanced. ### Time-Series Data A chronological split was used: - Earliest 70% → Training - Next 15% → Validati"
+  },
+  {
+    "chunk_id": "stage1_documentation_5",
+    "source": "stage1_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_documentation.md",
+    "chunk_index": 5,
+    "text": "was used because machine failures are imbalanced. ### Time-Series Data A chronological split was used: - Earliest 70% → Training - Next 15% → Validation - Latest 15% → Testing Random shuffling was avoided for time-series data to prevent future information from entering the training set. --- ## 11. Assumptions - Sensor measurements represent machine operating conditions. - Extreme sensor readings may be legitimate. - Exact dataset relationships are used only when supported by matching identifiers. - Synthetic maintenance notes are treated as synthetic data. - Time-series ordering represents temporal order. --- ## 12. Limitations - Some datasets use different machine identifiers and cannot be safely joined. - The maintenance notes dataset is synthetic. - Machine-failure data is highly imbalanced. - CPU-based experimentation may require smaller training subsets. - Dataset relationships with"
+  },
+  {
+    "chunk_id": "stage1_documentation_6",
+    "source": "stage1_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_documentation.md",
+    "chunk_index": 6,
+    "text": "synthetic. - Machine-failure data is highly imbalanced. - CPU-based experimentation may require smaller training subsets. - Dataset relationships without verified keys are intentionally not forced. --- ## 13. Stage I Final Summary Stage I completed the data engineering and EDA requirements: - Data collection and local storage - Data quality checks - Missing-value and duplicate analysis - Exploratory data analysis - Outlier detection - Dataset integration - Feature engineering - Time-series lag and rolling features - Leakage prevention - Train/validation/test strategy - Documentation of assumptions and limitations All processing was performed locally and raw datasets were preserved."
+  },
+  {
+    "chunk_id": "stage1_part2_cleaning_documentation_0",
+    "source": "stage1_part2_cleaning_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part2_cleaning_documentation.md",
+    "chunk_index": 0,
+    "text": "# Stage I - Part 2: Data Cleaning & Validation - Documentation This documents every cleaning decision made in `part2_cleaning.py`, why it was made, and its limitations. Raw files in `data/` were never modified; cleaned outputs are written separately to `data/processed/`. ## Tabular - Predictive Maintenance Dataset.csv - **Problem:** No missing values present. **Method:** N/A - dataset is already complete. - **Problem:** No duplicate rows present. **Method:** N/A - drop_duplicates() run defensively, removed 0 rows. - **Problem:** Columns loaded with generic pandas-inferred dtypes. **Method:** Explicitly cast: 'Type' to category, ID fields to string, binary flags to int, sensor measurements to float/Int64 for type safety downstream. - **Problem:** 9 rows have Machine failure=1 with no TWF/HDF/PWF/OSF/RNF flag set, and 18 rows have Machine failure=0 with a flag set. **Method:** Flagged and "
+  },
+  {
+    "chunk_id": "stage1_part2_cleaning_documentation_1",
+    "source": "stage1_part2_cleaning_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part2_cleaning_documentation.md",
+    "chunk_index": 1,
+    "text": "em:** 9 rows have Machine failure=1 with no TWF/HDF/PWF/OSF/RNF flag set, and 18 rows have Machine failure=0 with a flag set. **Method:** Flagged and reported only -- NOT auto-corrected, since guessing the true label would introduce bias. Left for modeling-stage review in later parts. ## Time Series - smart_manufacturing_data.csv - **Problem:** All timestamps parsed successfully. **Method:** N/A - **Problem:** No missing values present. **Method:** N/A - dataset is already complete. - **Problem:** No duplicate rows or duplicate (timestamp, machine_id) keys. **Method:** N/A - **Problem:** 50 of 50 machines have non-1-minute gaps in their timestamp sequence (missing minute-level records). **Method:** Detected and reported only -- NOT interpolated/filled here, since creating synthetic rows for missing minutes is feature-engineering territory (PART 4), not cleaning. - **Problem:** Columns lo"
+  },
+  {
+    "chunk_id": "stage1_part2_cleaning_documentation_2",
+    "source": "stage1_part2_cleaning_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part2_cleaning_documentation.md",
+    "chunk_index": 2,
+    "text": "ated/filled here, since creating synthetic rows for missing minutes is feature-engineering territory (PART 4), not cleaning. - **Problem:** Columns loaded with generic pandas-inferred dtypes. **Method:** Explicitly cast: timestamp to datetime64, categorical status/failure fields to category, flags to int, sensor readings to float. - **Problem:** vibration column contains negative values. **Method:** Left unchanged. Vibration sensors commonly report signed values; a negative reading is a valid measurement, not an error, so it is not clipped or removed. ## Text - synthetic_maintenance_notes.csv - **Problem:** No missing/empty note text found. **Method:** N/A - dataset is already complete. - **Problem:** 0 notes had irregular whitespace (double spaces, leading/trailing). **Method:** Stripped leading/trailing whitespace and collapsed internal multi-spaces to a single space. No stemming/lemma"
+  },
+  {
+    "chunk_id": "stage1_part2_cleaning_documentation_3",
+    "source": "stage1_part2_cleaning_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part2_cleaning_documentation.md",
+    "chunk_index": 3,
+    "text": "e spaces, leading/trailing). **Method:** Stripped leading/trailing whitespace and collapsed internal multi-spaces to a single space. No stemming/lemmatization/embeddings performed -- that is out of scope for PART 2. - **Problem:** No full-row duplicates. **Method:** N/A - **Problem:** Urgency_Label had inconsistent capitalization/whitespace across rows. **Method:** Standardized to Title Case ('Low'/'Medium'/'High') via strip() + str.title(). - **Problem:** All Date values parsed successfully. **Method:** N/A ## Overall Assumptions - Physically impossible values (e.g. negative Kelvin, humidity outside [0,100]%, negative torque/speed/tool wear) were treated as sensor/entry errors and corrected (median imputation or clipping), NOT as outliers to remove. - Statistically extreme but physically plausible values (e.g. a high but valid torque reading) were left untouched -- outlier *treatment* i"
+  },
+  {
+    "chunk_id": "stage1_part2_cleaning_documentation_4",
+    "source": "stage1_part2_cleaning_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part2_cleaning_documentation.md",
+    "chunk_index": 4,
+    "text": "to remove. - Statistically extreme but physically plausible values (e.g. a high but valid torque reading) were left untouched -- outlier *treatment* is explicitly deferred to PART 3. - Time-series gaps (missing per-minute records) were detected and reported only, not interpolated -- filling them is a feature-engineering decision for PART 4. - Duplicate note text with different Note_ID/Machine_ID/Date was kept, since templated technician notes can legitimately repeat wording. ## Limitations - Inconsistency between `Machine failure` and the TWF/HDF/PWF/OSF/RNF flags was flagged but not resolved; resolving it would require domain assumptions not available at this stage. - No NLP/embedding processing was applied to the text notes (out of scope for PART 2 per instructions). - No outlier removal, merging across modalities, feature engineering, or train/val/test splitting was performed in this "
+  },
+  {
+    "chunk_id": "stage1_part2_cleaning_documentation_5",
+    "source": "stage1_part2_cleaning_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part2_cleaning_documentation.md",
+    "chunk_index": 5,
+    "text": "for PART 2 per instructions). - No outlier removal, merging across modalities, feature engineering, or train/val/test splitting was performed in this part. ## Before / After Summary | Dataset | Rows Before | Rows After | Missing Before | Missing After | Duplicates Before | Duplicates After | Invalid Values Corrected | |---|---|---|---|---|---|---|---| | tabular | 10,000 | 10,000 | 0 | 0 | 0 | 0 | 0 | | time_series | 100,000 | 100,000 | 0 | 0 | 0 | 0 | 0 | | text | 3,000 | 3,000 | 0 | 0 | 0 | 0 | 0 |"
+  },
+  {
+    "chunk_id": "stage1_part3_eda_outliers_documentation_0",
+    "source": "stage1_part3_eda_outliers_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part3_eda_outliers_documentation.md",
+    "chunk_index": 0,
+    "text": "# Stage I - Part 3: Detailed EDA & Outlier Handling - Documentation Input: `data/processed/*_cleaned.csv` (PART 2 output, untouched by this script). Output: `data/processed/*_outliers_handled.csv`. Method: IQR-based winsorization (capping), never row deletion, so no gaps are introduced before the leakage-free split in PART 5. ## Tabular - **Finding:** Failure rate varies by Type: {'H': 0.0209, 'L': 0.0392, 'M': 0.0277}. **Method:** Reported for awareness -- Type is a candidate feature for later modeling. - **Finding:** Tool wear and torque show the strongest correlation with Machine failure among sensors (Torque [Nm] = 0.191). **Method:** Reported for feature-importance context; no action taken in this part. - **Finding:** 418 statistically extreme values in 'Rotational speed [rpm]' (outside 1.5xIQR fence). **Method:** Capped/winsorized to the fence bounds [1139.50, 1895.50] -- values ar"
+  },
+  {
+    "chunk_id": "stage1_part3_eda_outliers_documentation_1",
+    "source": "stage1_part3_eda_outliers_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part3_eda_outliers_documentation.md",
+    "chunk_index": 1,
+    "text": " extreme values in 'Rotational speed [rpm]' (outside 1.5xIQR fence). **Method:** Capped/winsorized to the fence bounds [1139.50, 1895.50] -- values are kept (not deleted) so row count and sample coverage are preserved; only the extreme magnitude is pulled in to reduce leverage on downstream models. - **Finding:** 69 statistically extreme values in 'Torque [Nm]' (outside 1.5xIQR fence). **Method:** Capped/winsorized to the fence bounds [12.80, 67.20] -- values are kept (not deleted) so row count and sample coverage are preserved; only the extreme magnitude is pulled in to reduce leverage on downstream models. ## Time Series - **Finding:** Sensor means differ noticeably between anomaly_flag=0 and 1 (see means_by_anomaly in the text report). **Method:** Reported for feature-relevance context; no action taken in this part. - **Finding:** 752 statistically extreme values in 'temperature' (out"
+  },
+  {
+    "chunk_id": "stage1_part3_eda_outliers_documentation_2",
+    "source": "stage1_part3_eda_outliers_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part3_eda_outliers_documentation.md",
+    "chunk_index": 2,
+    "text": "*Method:** Reported for feature-relevance context; no action taken in this part. - **Finding:** 752 statistically extreme values in 'temperature' (outside 1.5xIQR fence). **Method:** Capped/winsorized to [48.04, 101.97] -- kept, not deleted, to preserve the 1-minute time series continuity needed for later temporal feature engineering. - **Finding:** vibration excluded from outlier capping. **Method:** Left unchanged -- this column carries legitimate signed oscillation data; the 'outliers' an IQR test would flag are real measurements, not data errors. ## Text - **Finding:** Note length is fairly uniform across urgency levels (see word-count-by-urgency table); top recurring terms: ['technician', 'maintenance', 'scheduled', 'next', 'engine']. **Method:** Descriptive word-frequency count only -- no NLP modeling, embeddings, or vectorization performed (deferred to a later modeling stage). - *"
+  },
+  {
+    "chunk_id": "stage1_part3_eda_outliers_documentation_3",
+    "source": "stage1_part3_eda_outliers_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part3_eda_outliers_documentation.md",
+    "chunk_index": 3,
+    "text": "**Method:** Descriptive word-frequency count only -- no NLP modeling, embeddings, or vectorization performed (deferred to a later modeling stage). - **Finding:** 0 notes have an unusually short/long word count (outside [14.0, 22.0] words). **Method:** Flagged only -- NOT truncated or dropped. Capping a numeric 'word count' would mean cutting real sentences, which destroys information; the note text itself is left fully intact and only the length statistic is reported. ## Outlier Handling Method - **Detection:** 1.5x IQR fence per numeric column (`Q1 - 1.5*IQR`, `Q3 + 1.5*IQR`). - **Handling:** Winsorization (clipping values to the fence bounds). Rows are NEVER deleted for being statistical outliers -- only the extreme value itself is pulled in, preserving sample size and time-series continuity. - **Exceptions:** `vibration` (time series) is excluded from capping because negative values a"
+  },
+  {
+    "chunk_id": "stage1_part3_eda_outliers_documentation_4",
+    "source": "stage1_part3_eda_outliers_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part3_eda_outliers_documentation.md",
+    "chunk_index": 4,
+    "text": " in, preserving sample size and time-series continuity. - **Exceptions:** `vibration` (time series) is excluded from capping because negative values are a valid signed reading, not an error. Free-text `Text` content is never altered; only its length statistic is reported. ## Limitations - IQR capping was applied globally per column, not per-machine/per-Type. A per-group approach could be more precise but is deferred, since grouped statistics risk leaking group identity into bounds before the train/test split. - Word-frequency EDA on the text notes is purely descriptive counting -- no stemming/lemmatization/embeddings/vectorization was performed. - No merging across modalities, feature engineering, or train/val/test splitting was performed in this part. ## Outlier Capping Summary | Dataset | Column | Values Capped | Lower Bound | Upper Bound | |---|---|---|---|---| | tabular | Air tempera"
+  },
+  {
+    "chunk_id": "stage1_part3_eda_outliers_documentation_5",
+    "source": "stage1_part3_eda_outliers_documentation.md",
+    "path": "C:\\Users\\Home 2\\Desktop\\Hackhton\\docs\\stage1_part3_eda_outliers_documentation.md",
+    "chunk_index": 5,
+    "text": "n this part. ## Outlier Capping Summary | Dataset | Column | Values Capped | Lower Bound | Upper Bound | |---|---|---|---|---| | tabular | Air temperature [K] | 0 | 293.5 | 306.3 | | tabular | Process temperature [K] | 0 | 305.35 | 314.55 | | tabular | Rotational speed [rpm] | 418 | 1139.5 | 1895.5 | | tabular | Torque [Nm] | 69 | 12.8 | 67.2 | | tabular | Tool wear [min] | 0 | -110.5 | 325.5 | | time_series | temperature | 752 | 48.044 | 101.974 | | time_series | humidity | 0 | 5.05 | 104.97 | | time_series | pressure | 0 | -1.0 | 7.0 | | time_series | energy_consumption | 0 | -1.73 | 7.23 | | text | _word_count | 0 | 14.0 | 22.0 | ## Row Count Verification | Dataset | Rows In | Rows Out | |---|---|---| | tabular | 10,000 | 10,000 | | time_series | 100,000 | 100,000 | | text | 3,000 | 3,000 |"
+  }
+]

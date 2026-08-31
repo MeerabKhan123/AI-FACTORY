@@ -1,0 +1,238 @@
+{
+  "tabular": {
+    "shape": [
+      10000,
+      14
+    ],
+    "dtypes": {
+      "UDI": "int64",
+      "Product ID": "str",
+      "Type": "str",
+      "Air temperature [K]": "float64",
+      "Process temperature [K]": "float64",
+      "Rotational speed [rpm]": "int64",
+      "Torque [Nm]": "float64",
+      "Tool wear [min]": "int64",
+      "Machine failure": "int64",
+      "TWF": "int64",
+      "HDF": "int64",
+      "PWF": "int64",
+      "OSF": "int64",
+      "RNF": "int64"
+    },
+    "missing_values": {
+      "UDI": 0,
+      "Product ID": 0,
+      "Type": 0,
+      "Air temperature [K]": 0,
+      "Process temperature [K]": 0,
+      "Rotational speed [rpm]": 0,
+      "Torque [Nm]": 0,
+      "Tool wear [min]": 0,
+      "Machine failure": 0,
+      "TWF": 0,
+      "HDF": 0,
+      "PWF": 0,
+      "OSF": 0,
+      "RNF": 0
+    },
+    "duplicates": 0,
+    "machine_failure_distribution": {
+      "0": 9661,
+      "1": 339
+    },
+    "describe": {
+      "Air temperature [K]": {
+        "count": 10000.0,
+        "mean": 300.005,
+        "std": 2.0,
+        "min": 295.3,
+        "25%": 298.3,
+        "50%": 300.1,
+        "75%": 301.5,
+        "max": 304.5
+      },
+      "Process temperature [K]": {
+        "count": 10000.0,
+        "mean": 310.006,
+        "std": 1.484,
+        "min": 305.7,
+        "25%": 308.8,
+        "50%": 310.1,
+        "75%": 311.1,
+        "max": 313.8
+      },
+      "Rotational speed [rpm]": {
+        "count": 10000.0,
+        "mean": 1538.776,
+        "std": 179.284,
+        "min": 1168.0,
+        "25%": 1423.0,
+        "50%": 1503.0,
+        "75%": 1612.0,
+        "max": 2886.0
+      },
+      "Torque [Nm]": {
+        "count": 10000.0,
+        "mean": 39.987,
+        "std": 9.969,
+        "min": 3.8,
+        "25%": 33.2,
+        "50%": 40.1,
+        "75%": 46.8,
+        "max": 76.6
+      },
+      "Tool wear [min]": {
+        "count": 10000.0,
+        "mean": 107.951,
+        "std": 63.654,
+        "min": 0.0,
+        "25%": 53.0,
+        "50%": 108.0,
+        "75%": 162.0,
+        "max": 253.0
+      }
+    },
+    "iqr_outliers": {
+      "Air temperature [K]": {
+        "lower_bound": 293.5,
+        "upper_bound": 306.3,
+        "outlier_count": 0,
+        "outlier_pct": 0.0
+      },
+      "Process temperature [K]": {
+        "lower_bound": 305.35,
+        "upper_bound": 314.55,
+        "outlier_count": 0,
+        "outlier_pct": 0.0
+      },
+      "Rotational speed [rpm]": {
+        "lower_bound": 1139.5,
+        "upper_bound": 1895.5,
+        "outlier_count": 418,
+        "outlier_pct": 4.18
+      },
+      "Torque [Nm]": {
+        "lower_bound": 12.8,
+        "upper_bound": 67.2,
+        "outlier_count": 69,
+        "outlier_pct": 0.69
+      },
+      "Tool wear [min]": {
+        "lower_bound": -110.5,
+        "upper_bound": 325.5,
+        "outlier_count": 0,
+        "outlier_pct": 0.0
+      }
+    },
+    "invalid_value_checks": {
+      "negative_or_zero_rotational_speed": 0,
+      "negative_torque": 0,
+      "negative_tool_wear": 0,
+      "air_temp_below_absolute_zero_check_K": 0
+    },
+    "invalid_value_note": "No physically impossible values found in this run; all IQR-flagged points are statistically extreme but physically plausible sensor readings and were NOT removed."
+  },
+  "timeseries": {
+    "shape": [
+      100000,
+      13
+    ],
+    "missing_values": {
+      "timestamp": 0,
+      "machine_id": 0,
+      "temperature": 0,
+      "vibration": 0,
+      "humidity": 0,
+      "pressure": 0,
+      "energy_consumption": 0,
+      "machine_status": 0,
+      "anomaly_flag": 0,
+      "predicted_remaining_life": 0,
+      "failure_type": 0,
+      "downtime_risk": 0,
+      "maintenance_required": 0
+    },
+    "duplicates_full_row": 0,
+    "duplicates_machine_timestamp": 0,
+    "machine_count": 50,
+    "date_range": [
+      "2025-01-01 00:00:00",
+      "2025-03-11 10:39:00"
+    ],
+    "iqr_outliers": {
+      "temperature": {
+        "lower_bound": 48.044,
+        "upper_bound": 101.974,
+        "outlier_count": 752,
+        "outlier_pct": 0.75
+      },
+      "vibration": {
+        "lower_bound": 9.775,
+        "upper_bound": 90.295,
+        "outlier_count": 719,
+        "outlier_pct": 0.72
+      },
+      "humidity": {
+        "lower_bound": 5.05,
+        "upper_bound": 104.97,
+        "outlier_count": 0,
+        "outlier_pct": 0.0
+      },
+      "pressure": {
+        "lower_bound": -1.0,
+        "upper_bound": 7.0,
+        "outlier_count": 0,
+        "outlier_pct": 0.0
+      },
+      "energy_consumption": {
+        "lower_bound": -1.73,
+        "upper_bound": 7.23,
+        "outlier_count": 0,
+        "outlier_pct": 0.0
+      }
+    },
+    "outlier_note": "IQR-flagged sensor readings are reported only; none removed, since sensor spikes (e.g. during machine stress/anomaly windows) are valid operational signal, not measurement error."
+  },
+  "text": {
+    "shape": [
+      3000,
+      7
+    ],
+    "missing_values": {
+      "Note_ID": 0,
+      "Machine_ID": 0,
+      "Text": 0,
+      "Urgency_Label": 0,
+      "Date": 0,
+      "text_length_chars": 0,
+      "text_word_count": 0
+    },
+    "duplicates": 0,
+    "urgency_label_distribution": {
+      "Low": 1462,
+      "Medium": 1073,
+      "High": 465
+    },
+    "text_length_stats": {
+      "count": 3000.0,
+      "mean": 126.52,
+      "std": 9.05,
+      "min": 103.0,
+      "25%": 120.0,
+      "50%": 126.0,
+      "75%": 133.0,
+      "max": 154.0
+    },
+    "word_count_stats": {
+      "count": 3000.0,
+      "mean": 18.07,
+      "std": 1.37,
+      "min": 15.0,
+      "25%": 17.0,
+      "50%": 18.0,
+      "75%": 19.0,
+      "max": 21.0
+    }
+  }
+}

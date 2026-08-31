@@ -1,0 +1,81 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.729,
+      "val_acc_sample": 0.685
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6303,
+      "val_acc_sample": 0.745
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5541,
+      "val_acc_sample": 0.795
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.4994,
+      "val_acc_sample": 0.775
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4387,
+      "val_acc_sample": 0.68
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4254,
+      "val_acc_sample": 0.845
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3692,
+      "val_acc_sample": 0.745
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.328,
+      "val_acc_sample": 0.9
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2811,
+      "val_acc_sample": 0.895
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.264,
+      "val_acc_sample": 0.78
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.2684,
+      "val_acc_sample": 0.86
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.2376,
+      "val_acc_sample": 0.9
+    }
+  ],
+  "result": {
+    "model": "DeepLearning_CNN_numpy",
+    "precision": 0.9691,
+    "recall": 0.9007,
+    "f1": 0.9336,
+    "roc_auc": 0.975,
+    "confusion_matrix": [
+      [
+        249,
+        13
+      ],
+      [
+        45,
+        408
+      ]
+    ]
+  }
+}

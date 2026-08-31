@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "model": "Baseline_RandomForest",
+      "precision": 0.9167,
+      "recall": 0.4853,
+      "f1": 0.6346,
+      "roc_auc": 0.9573,
+      "confusion_matrix": [
+        [
+          1929,
+          3
+        ],
+        [
+          35,
+          33
+        ]
+      ]
+    },
+    {
+      "model": "DeepLearning_ANN_MLP",
+      "precision": 0.7353,
+      "recall": 0.3676,
+      "f1": 0.4902,
+      "roc_auc": 0.9435,
+      "confusion_matrix": [
+        [
+          1923,
+          9
+        ],
+        [
+          43,
+          25
+        ]
+      ]
+    }
+  ],
+  "error_summary": {
+    "n_test": 2000,
+    "n_actual_failures": 68,
+    "rf_false_negatives": 35,
+    "ann_false_negatives": 43,
+    "rf_fn_mean_tool_wear": 161.26,
+    "overall_mean_tool_wear_failures": 153.32
+  }
+}

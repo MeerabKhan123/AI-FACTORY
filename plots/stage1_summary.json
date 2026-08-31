@@ -1,0 +1,125 @@
+{
+  "stage": "Stage I - Data Engineering & EDA",
+  "processing": "Local only",
+  "raw_data_modified": false,
+  "cloud_upload": false,
+  "datasets": {
+    "AI4I Predictive Maintenance": {
+      "path": "data/tabular/Predictive Maintenance Dataset.csv",
+      "rows": 10000,
+      "columns": 14,
+      "missing_values": 0,
+      "duplicate_rows": 0,
+      "columns_list": [
+        "UDI",
+        "Product ID",
+        "Type",
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]",
+        "Machine failure",
+        "TWF",
+        "HDF",
+        "PWF",
+        "OSF",
+        "RNF"
+      ]
+    },
+    "Smart Manufacturing Time Series": {
+      "path": "data/time series/smart_manufacturing_data.csv",
+      "rows": 100000,
+      "columns": 13,
+      "missing_values": 0,
+      "duplicate_rows": 0,
+      "columns_list": [
+        "timestamp",
+        "machine_id",
+        "temperature",
+        "vibration",
+        "humidity",
+        "pressure",
+        "energy_consumption",
+        "machine_status",
+        "anomaly_flag",
+        "predicted_remaining_life",
+        "failure_type",
+        "downtime_risk",
+        "maintenance_required"
+      ]
+    },
+    "Synthetic Maintenance Notes": {
+      "path": "data/text/smart_manufacturing_data.csv",
+      "rows": 100000,
+      "columns": 13,
+      "missing_values": 0,
+      "duplicate_rows": 0,
+      "columns_list": [
+        "timestamp",
+        "machine_id",
+        "temperature",
+        "vibration",
+        "humidity",
+        "pressure",
+        "energy_consumption",
+        "machine_status",
+        "anomaly_flag",
+        "predicted_remaining_life",
+        "failure_type",
+        "downtime_risk",
+        "maintenance_required"
+      ]
+    }
+  },
+  "preprocessing": [
+    "missing-value inspection",
+    "duplicate inspection",
+    "data-type validation",
+    "invalid-value inspection"
+  ],
+  "eda": [
+    "class distribution",
+    "feature distributions",
+    "correlation analysis",
+    "boxplots",
+    "time-series trends",
+    "text analysis"
+  ],
+  "outlier_method": "IQR",
+  "outlier_policy": "Do not remove legitimate operational extremes",
+  "integration": [
+    "verified Product ID / Machine_ID relationship",
+    "Pandas merge",
+    "Pandas concat",
+    "within-dataset aggregation and merge"
+  ],
+  "feature_engineering": {
+    "tabular": [
+      "power_estimate_W",
+      "temp_diff_K",
+      "tool_wear_band",
+      "torque_per_rpm"
+    ],
+    "text": [
+      "text_length_chars",
+      "text_word_count",
+      "note_count",
+      "avg_text_length",
+      "last_note_date",
+      "high_urgency_note_count"
+    ],
+    "time_series": [
+      "lag features",
+      "rolling statistics",
+      "difference features",
+      "calendar features",
+      "cyclical time features",
+      "machine-level averages"
+    ]
+  },
+  "leakage_prevention": true,
+  "tabular_split": "70/15/15 stratified",
+  "timeseries_split": "70/15/15 chronological",
+  "limitations_documented": true
+}
